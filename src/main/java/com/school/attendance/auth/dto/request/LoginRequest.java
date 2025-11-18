@@ -1,4 +1,4 @@
-package com.school.attendance.dto.request;
+package com.school.attendance.auth.dto.request;
 
 import lombok.Getter;
 import lombok.Setter;
