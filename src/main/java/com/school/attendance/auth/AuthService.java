@@ -1,11 +1,11 @@
 package com.school.attendance.auth;
 
 import com.school.attendance.auth.model.Users;
-import com.school.attendance.dto.request.LoginRequest;
-import com.school.attendance.dto.request.RegisterRequest;
+import com.school.attendance.auth.dto.request.LoginRequest;
+import com.school.attendance.auth.dto.request.RegisterRequest;
 import com.school.attendance.dto.response.BaseResponse;
-import com.school.attendance.dto.response.LoginResponse;
-import com.school.attendance.dto.response.RegisterResponse;
+import com.school.attendance.auth.dto.response.LoginResponse;
+import com.school.attendance.auth.dto.response.RegisterResponse;
 import com.school.attendance.util.JwtUtils;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;

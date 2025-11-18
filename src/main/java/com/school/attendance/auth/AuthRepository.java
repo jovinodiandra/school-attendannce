@@ -25,23 +25,23 @@ public class AuthRepository {
                 """;
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
-       jdbcTemplate.update(con -> {
-           PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-           ps.setString(1, user.getUsername());
-           ps.setString(2, user.getEmail());
-           ps.setString(3, user.getPassword());
-           ps.setString(4, user.getRole());
-           ps.setTimestamp(5, user.getCreatedAt());
-           ps.setTimestamp(6, user.getUpdatedAt());
-           ps.setInt(7, user.getIsDeleted());
-           return ps;
-       }, keyHolder);
-       Number key =keyHolder.getKey();
-       if (key != null){
-           user.setId(key.intValue());
-           return 1;
-       }
-       return 0;
+        jdbcTemplate.update(con -> {
+            PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            ps.setString(1, user.getUsername());
+            ps.setString(2, user.getEmail());
+            ps.setString(3, user.getPassword());
+            ps.setString(4, user.getRole());
+            ps.setTimestamp(5, user.getCreatedAt());
+            ps.setTimestamp(6, user.getUpdatedAt());
+            ps.setInt(7, user.getIsDeleted());
+            return ps;
+        }, keyHolder);
+        Number key = keyHolder.getKey();
+        if (key != null) {
+            user.setId(key.intValue());
+            return 1;
+        }
+        return 0;
     }
 
     public Users findByEmail(String email) {

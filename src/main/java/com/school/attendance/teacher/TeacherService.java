@@ -1,0 +1,60 @@
+package com.school.attendance.teacher;
+
+import com.school.attendance.auth.AuthRepository;
+import com.school.attendance.auth.model.Users;
+import com.school.attendance.config.AuthenticatedUser;
+import com.school.attendance.dto.response.BaseResponse;
+import com.school.attendance.teacher.dto.request.TeacherRequest;
+import com.school.attendance.teacher.dto.response.TeacherResponse;
+import com.school.attendance.teacher.model.Teacher;
+import com.school.attendance.user.UserRepository;
+import com.school.attendance.util.SecurityUtil;
+import org.springframework.stereotype.Service;
+
+@Service
+public class TeacherService {
+
+    private final TeacherRepository teacherRepository;
+    private final UserRepository userRepository;
+
+
+    public TeacherService(TeacherRepository teacherRepository, AuthRepository authRepository, UserRepository userRepository) {
+        this.teacherRepository = teacherRepository;
+        this.userRepository = userRepository;
+    }
+
+    public BaseResponse<TeacherResponse> addTeacher(TeacherRequest request) {
+        AuthenticatedUser authenticatedUser = SecurityUtil.getCurrentUser();
+        if (authenticatedUser == null) {
+            return new BaseResponse<>("Error", "Invalid or expired token", null);
+        }
+
+        if (!authenticatedUser.getRole().equalsIgnoreCase("ADMIN")) {
+            return new BaseResponse<>("Error", "Invalid user access", null);
+        }
+
+        if (request.getName() == null || request.getName().isBlank()) {
+            return new BaseResponse<>("Error", "name is required", null);
+        }
+
+        Users usersId = userRepository.findById(authenticatedUser.getUserId());
+        if (usersId == null) {
+            return new BaseResponse<>("Error", "User ID is required", null);
+        }
+
+        Teacher teacher = new Teacher();
+        teacher.setName(request.getName());
+        teacher.setUserId(usersId.getId());
+        teacher.setSubject(request.getSubject());
+        teacher.setPhone(request.getPhone());
+        teacher.setHireDate(request.getHireDate());
+        teacherRepository.addTeacher(teacher);
+
+        TeacherResponse teacherResponse = new TeacherResponse();
+        teacherResponse.setId(usersId.getId());
+        teacherResponse.setName(teacher.getName());
+        teacherResponse.setSubject(teacher.getSubject());
+
+        return new BaseResponse<>("Success", "Teacher added successfully", teacherResponse);
+    }
+}
