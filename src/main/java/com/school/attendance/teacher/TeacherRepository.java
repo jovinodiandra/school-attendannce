@@ -19,13 +19,13 @@ public class TeacherRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    public int addTeacher(Teacher teacher){
+    public int addTeacher(Teacher teacher) {
         String sql = """
                 INSERT INTO teachers (user_id, name, subject, phone, hire_date) VALUES (?,?,?,?,?)
                 """;
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
-         jdbcTemplate.update(con -> {
+        jdbcTemplate.update(con -> {
             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             ps.setInt(1, teacher.getUserId());
             ps.setString(2, teacher.getName());
@@ -35,18 +35,37 @@ public class TeacherRepository {
             return ps;
         }, keyHolder);
         Number key = keyHolder.getKey();
-        if (key != null){
+        if (key != null) {
             teacher.setId(key.intValue());
             return 1;
         }
         return 0;
     }
 
-    public List<Teacher> findAll(){
+    public List<Teacher> findAll() {
         String sql = """
                 SELECT * from teachers;
                 """;
-        return jdbcTemplate.query(sql, new Object[]{}, new TeacherRowMapper());
+        return jdbcTemplate.query(sql, new TeacherRowMapper());
+    }
+
+    public Teacher findById(Integer id) {
+        String sql = """
+                SELECT * from teachers where id = ?;
+                """;
+        List<Teacher> teacher = jdbcTemplate.query(sql, new TeacherRowMapper(), id);
+        if (teacher.isEmpty()){
+            return null;
+        }
+        return teacher.getFirst();
+    }
+
+    public boolean isIdExist(Integer id){
+        String sql = """
+                SELECT COUNT(*) FROM teachers WHERE id = ?
+                """;
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, id);
+        return count != null && count > 0;
     }
 
     static class TeacherRowMapper implements RowMapper<Teacher> {

@@ -40,9 +40,8 @@ public class AuthService {
             if (email != null) {
                 return new BaseResponse<>("error", "email already taken", null);
             }
-        } catch (Exception e) {
-            e.printStackTrace(); // supaya error kelihatan di console
-            return new BaseResponse<>("error", e.getMessage(), null);
+        } catch ( Exception ignore) {
+            return new BaseResponse<>("error", "Something wrong", null);
         }
 
         Users newUser = new Users();

@@ -8,7 +8,7 @@ import java.time.LocalDate;
 
 @Getter
 @Setter
-public class TeacherRequest {
+public class AddTeacherRequest {
 
     private Integer userId;
     private String name;

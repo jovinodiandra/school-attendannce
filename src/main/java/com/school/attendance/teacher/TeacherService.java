@@ -3,9 +3,9 @@ package com.school.attendance.teacher;
 import com.school.attendance.auth.model.Users;
 import com.school.attendance.config.AuthenticatedUser;
 import com.school.attendance.dto.response.BaseResponse;
-import com.school.attendance.teacher.dto.request.TeacherRequest;
+import com.school.attendance.teacher.dto.request.AddTeacherRequest;
 import com.school.attendance.teacher.dto.response.ListTeacherResponse;
-import com.school.attendance.teacher.dto.response.TeacherResponse;
+import com.school.attendance.teacher.dto.response.AddTeacherResponse;
 import com.school.attendance.teacher.model.Teacher;
 import com.school.attendance.user.UserRepository;
 import com.school.attendance.util.SecurityUtil;
@@ -25,7 +25,7 @@ public class TeacherService {
         this.userRepository = userRepository;
     }
 
-    public BaseResponse<TeacherResponse> addTeacher(TeacherRequest request) {
+    public BaseResponse<AddTeacherResponse> addTeacher(AddTeacherRequest request) {
         AuthenticatedUser authenticatedUser = SecurityUtil.getCurrentUser();
         if (authenticatedUser == null) {
             return new BaseResponse<>("Error", "Invalid or expired token", null);
@@ -52,7 +52,7 @@ public class TeacherService {
         teacher.setHireDate(request.getHireDate());
         teacherRepository.addTeacher(teacher);
 
-        TeacherResponse teacherResponse = new TeacherResponse();
+        AddTeacherResponse teacherResponse = new AddTeacherResponse();
         teacherResponse.setId(usersId.getId());
         teacherResponse.setName(teacher.getName());
         teacherResponse.setSubject(teacher.getSubject());

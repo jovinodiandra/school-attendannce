@@ -48,7 +48,7 @@ public class AuthRepository {
         String sql = """
                 SELECT * FROM users WHERE email = ?
                 """;
-        List<Users> user = jdbcTemplate.query(sql, new Object[]{email}, new UserRowMapper());
+        List<Users> user = jdbcTemplate.query(sql, new UserRowMapper(), email);
         if (user.isEmpty()) {
             return null;
         }
@@ -59,7 +59,7 @@ public class AuthRepository {
         String sql = """
                 SELECT * FROM users WHERE username =?
                 """;
-        List<Users> users = jdbcTemplate.query(sql, new Object[]{username}, new UserRowMapper());
+        List<Users> users = jdbcTemplate.query(sql, new UserRowMapper(), username);
         if (users.isEmpty()) {
             return null;
         }

@@ -6,7 +6,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class TeacherResponse {
+public class AddTeacherResponse {
 
     private Integer id;
     private String name;
