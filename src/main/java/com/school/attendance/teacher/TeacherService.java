@@ -1,15 +1,17 @@
 package com.school.attendance.teacher;
 
-import com.school.attendance.auth.AuthRepository;
 import com.school.attendance.auth.model.Users;
 import com.school.attendance.config.AuthenticatedUser;
 import com.school.attendance.dto.response.BaseResponse;
 import com.school.attendance.teacher.dto.request.TeacherRequest;
+import com.school.attendance.teacher.dto.response.ListTeacherResponse;
 import com.school.attendance.teacher.dto.response.TeacherResponse;
 import com.school.attendance.teacher.model.Teacher;
 import com.school.attendance.user.UserRepository;
 import com.school.attendance.util.SecurityUtil;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class TeacherService {
@@ -18,7 +20,7 @@ public class TeacherService {
     private final UserRepository userRepository;
 
 
-    public TeacherService(TeacherRepository teacherRepository, AuthRepository authRepository, UserRepository userRepository) {
+    public TeacherService(TeacherRepository teacherRepository, UserRepository userRepository) {
         this.teacherRepository = teacherRepository;
         this.userRepository = userRepository;
     }
@@ -56,5 +58,28 @@ public class TeacherService {
         teacherResponse.setSubject(teacher.getSubject());
 
         return new BaseResponse<>("Success", "Teacher added successfully", teacherResponse);
+    }
+
+    public BaseResponse<ListTeacherResponse> listTeacher() {
+        AuthenticatedUser authenticatedUser = SecurityUtil.getCurrentUser();
+
+        if (authenticatedUser == null) {
+            return new BaseResponse<>("Error", "Invalid or expired token", null);
+        }
+
+        if (!authenticatedUser.getRole().equalsIgnoreCase("ADMIN")) {
+            return new BaseResponse<>("Error", "Invalid user access", null);
+        }
+
+        List<Teacher> teachers = teacherRepository.findAll();
+        ListTeacherResponse listTeacherResponse = new ListTeacherResponse();
+        for (Teacher teacher : teachers) {
+            ListTeacherResponse.TeacherList listTeacher = new ListTeacherResponse.TeacherList();
+            listTeacher.setId(teacher.getId());
+            listTeacher.setName(teacher.getName());
+            listTeacher.setSubject(teacher.getSubject());
+            listTeacherResponse.getListTeacher().add(listTeacher);
+        }
+        return new BaseResponse<>("Success", "Teachers fetched successfully", listTeacherResponse);
     }
 }

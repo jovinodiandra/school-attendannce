@@ -2,13 +2,13 @@ package com.school.attendance.teacher;
 
 import com.school.attendance.teacher.model.Teacher;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
-import java.sql.Date;
-import java.sql.PreparedStatement;
-import java.sql.Statement;
+import java.sql.*;
+import java.util.List;
 
 @Repository
 public class TeacherRepository {
@@ -40,6 +40,28 @@ public class TeacherRepository {
             return 1;
         }
         return 0;
+    }
+
+    public List<Teacher> findAll(){
+        String sql = """
+                SELECT * from teachers;
+                """;
+        return jdbcTemplate.query(sql, new Object[]{}, new TeacherRowMapper());
+    }
+
+    static class TeacherRowMapper implements RowMapper<Teacher> {
+
+        @Override
+        public Teacher mapRow(ResultSet rs, int rowNum) throws SQLException {
+            Teacher teacher = new Teacher();
+            teacher.setId(rs.getInt("id"));
+            teacher.setUserId(rs.getInt("user_id"));
+            teacher.setName(rs.getString("name"));
+            teacher.setSubject(rs.getString("subject"));
+            teacher.setPhone(rs.getString("phone"));
+            teacher.setHireDate(rs.getDate("hire_date").toLocalDate());
+            return teacher;
+        }
     }
 
 }
