@@ -54,18 +54,39 @@ public class TeacherRepository {
                 SELECT * from teachers where id = ?;
                 """;
         List<Teacher> teacher = jdbcTemplate.query(sql, new TeacherRowMapper(), id);
-        if (teacher.isEmpty()){
+        if (teacher.isEmpty()) {
             return null;
         }
         return teacher.getFirst();
     }
 
-    public boolean isIdExist(Integer id){
+    public boolean isIdExist(Integer id) {
         String sql = """
                 SELECT COUNT(*) FROM teachers WHERE id = ?
                 """;
         Integer count = jdbcTemplate.queryForObject(sql, Integer.class, id);
         return count != null && count > 0;
+    }
+
+    public int updateTeacher(Teacher teacher) {
+        String sql = """
+                UPDATE teachers SET name=?, subject=?, phone=?  WHERE id=?
+                """;
+
+        return jdbcTemplate.update(sql,
+                teacher.getName(),
+                teacher.getSubject(),
+                teacher.getPhone(),
+                teacher.getId()
+        );
+    }
+
+    public int deleteTeacher(Integer id) {
+        String sql = """
+                DELETE from teachers where id =?
+                """;
+
+        return jdbcTemplate.update(sql, id);
     }
 
     static class TeacherRowMapper implements RowMapper<Teacher> {
