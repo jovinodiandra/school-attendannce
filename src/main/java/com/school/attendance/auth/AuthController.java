@@ -2,7 +2,7 @@ package com.school.attendance.auth;
 
 import com.school.attendance.auth.dto.request.LoginRequest;
 import com.school.attendance.auth.dto.request.RegisterRequest;
-import com.school.attendance.dto.response.BaseResponse;
+import com.school.attendance.utils.BaseResponse;
 import com.school.attendance.auth.dto.response.LoginResponse;
 import com.school.attendance.auth.dto.response.RegisterResponse;
 import org.springframework.http.ResponseEntity;

@@ -3,10 +3,10 @@ package com.school.attendance.auth;
 import com.school.attendance.auth.model.Users;
 import com.school.attendance.auth.dto.request.LoginRequest;
 import com.school.attendance.auth.dto.request.RegisterRequest;
-import com.school.attendance.dto.response.BaseResponse;
+import com.school.attendance.utils.BaseResponse;
 import com.school.attendance.auth.dto.response.LoginResponse;
 import com.school.attendance.auth.dto.response.RegisterResponse;
-import com.school.attendance.util.JwtUtils;
+import com.school.attendance.utils.JwtUtils;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -40,7 +40,7 @@ public class AuthService {
             if (email != null) {
                 return new BaseResponse<>("error", "email already taken", null);
             }
-        } catch ( Exception ignore) {
+        } catch (Exception ignore) {
             return new BaseResponse<>("error", "Something wrong", null);
         }
 
@@ -73,6 +73,11 @@ public class AuthService {
         }
 
         Users existing = authRepository.findByEmail(request.getEmail());
+
+        if(existing == null){
+            return new BaseResponse<>("error", "User not found", null);
+        }
+
         if (request.getEmail() != null && bCryptPasswordEncoder.matches(request.getPassword(), existing.getPassword())) {
             String token = jwtUtils.generateToken(existing.getId(), existing.getEmail(), existing.getRole(), existing.getUsername());
             LoginResponse loginResponse = new LoginResponse();

@@ -2,9 +2,9 @@ package com.school.attendance.user;
 
 import com.school.attendance.auth.model.Users;
 import com.school.attendance.config.AuthenticatedUser;
-import com.school.attendance.dto.response.BaseResponse;
+import com.school.attendance.utils.BaseResponse;
 import com.school.attendance.user.dto.response.UserProfileResponse;
-import com.school.attendance.util.SecurityUtil;
+import com.school.attendance.utils.SecurityUtil;
 import org.springframework.stereotype.Service;
 
 @Service

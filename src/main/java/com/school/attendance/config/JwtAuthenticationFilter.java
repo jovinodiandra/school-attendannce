@@ -1,7 +1,7 @@
 package com.school.attendance.config;
 
 
-import com.school.attendance.util.JwtUtils;
+import com.school.attendance.utils.JwtUtils;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

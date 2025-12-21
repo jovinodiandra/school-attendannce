@@ -1,6 +1,6 @@
 package com.school.attendance.teacher;
 
-import com.school.attendance.dto.response.BaseResponse;
+import com.school.attendance.utils.BaseResponse;
 import com.school.attendance.teacher.dto.request.AddTeacherRequest;
 import com.school.attendance.teacher.dto.request.UpdateTeacherRequest;
 import com.school.attendance.teacher.dto.response.DeleteTeacherResponse;
