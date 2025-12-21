@@ -91,6 +91,14 @@ public class ClassroomRepository {
         return jdbcTemplate.update(sql, id);
     }
 
+    public boolean existById(Integer id) {
+        String sql = """
+                SELECT COUNT(*) FROM classrooms WHERE id = ?
+                """;
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, id);
+        return count != null && count > 0;
+    }
+
 
     static class ClassroomRowMapper implements RowMapper<Classroom> {
 
