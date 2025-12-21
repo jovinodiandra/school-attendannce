@@ -3,6 +3,7 @@ package com.school.attendance.classroom;
 import com.school.attendance.classroom.dto.request.AddClassroomRequest;
 import com.school.attendance.classroom.dto.request.UpdateClassroomRequest;
 import com.school.attendance.classroom.dto.response.AddClassroomResponse;
+import com.school.attendance.classroom.dto.response.DeleteClassroomResponse;
 import com.school.attendance.classroom.dto.response.ListClassroomResponse;
 import com.school.attendance.classroom.dto.response.UpdateClassroomResponse;
 import com.school.attendance.utils.BaseResponse;
@@ -34,8 +35,14 @@ public class ClassroomController {
 
     @PutMapping("/{id}")
     public ResponseEntity<BaseResponse<UpdateClassroomResponse>> updateClassroom(@RequestBody UpdateClassroomRequest request,
-                                                                                 @PathVariable Integer id){
+                                                                                 @PathVariable Integer id) {
         BaseResponse<UpdateClassroomResponse> response = classroomService.updateTeacher(request, id);
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<BaseResponse<DeleteClassroomResponse>> deleteClassroom(@PathVariable Integer id) {
+        BaseResponse<DeleteClassroomResponse> response = classroomService.deleteClassroom(id);
         return ResponseEntity.ok(response);
     }
 }

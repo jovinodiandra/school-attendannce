@@ -3,6 +3,7 @@ package com.school.attendance.classroom;
 import com.school.attendance.classroom.dto.request.AddClassroomRequest;
 import com.school.attendance.classroom.dto.request.UpdateClassroomRequest;
 import com.school.attendance.classroom.dto.response.AddClassroomResponse;
+import com.school.attendance.classroom.dto.response.DeleteClassroomResponse;
 import com.school.attendance.classroom.dto.response.ListClassroomResponse;
 import com.school.attendance.classroom.dto.response.UpdateClassroomResponse;
 import com.school.attendance.classroom.model.Classroom;
@@ -105,7 +106,7 @@ public class ClassroomService {
 
         Classroom classroom = classroomRepository.findById(id);
         if (classroom == null) {
-            return new BaseResponse<>("error", "classroom not found", null);
+            return new BaseResponse<>("error", "id not found", null);
         }
 
 
@@ -121,6 +122,30 @@ public class ClassroomService {
         updateClassroomResponse.setGradeLevel(classroom.getGradeLevel());
 
         return new BaseResponse<>("success", "Classroom updated successfully", updateClassroomResponse);
+    }
+
+    public BaseResponse<DeleteClassroomResponse> deleteClassroom(Integer id) {
+        AuthenticatedUser authenticatedUser = SecurityUtil.getCurrentUser();
+        if (authenticatedUser == null) {
+            return new BaseResponse<>("error", "Invalid or expired token", null);
+        }
+
+        if (!authenticatedUser.getRole().equalsIgnoreCase("ADMIN")) {
+            return new BaseResponse<>("error", "Invalid user access", null);
+        }
+
+
+        boolean existById = classroomRepository.existById(id);
+        if (!existById){
+            return new BaseResponse<>("error", "Id not found", null);
+        }
+
+        classroomRepository.deleteClassroom(id);
+
+        DeleteClassroomResponse deleteClassroomResponse = new DeleteClassroomResponse();
+        deleteClassroomResponse.setId(id);
+
+        return new BaseResponse<>("success", "Classroom deleted successfully", deleteClassroomResponse);
     }
 
 }
