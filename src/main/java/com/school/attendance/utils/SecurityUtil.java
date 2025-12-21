@@ -1,4 +1,4 @@
-package com.school.attendance.util;
+package com.school.attendance.utils;
 
 import com.school.attendance.config.AuthenticatedUser;
 import org.springframework.security.core.context.SecurityContextHolder;

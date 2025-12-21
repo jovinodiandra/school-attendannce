@@ -2,7 +2,7 @@ package com.school.attendance.teacher;
 
 import com.school.attendance.auth.model.Users;
 import com.school.attendance.config.AuthenticatedUser;
-import com.school.attendance.dto.response.BaseResponse;
+import com.school.attendance.utils.BaseResponse;
 import com.school.attendance.teacher.dto.request.AddTeacherRequest;
 import com.school.attendance.teacher.dto.request.UpdateTeacherRequest;
 import com.school.attendance.teacher.dto.response.DeleteTeacherResponse;
@@ -11,7 +11,7 @@ import com.school.attendance.teacher.dto.response.AddTeacherResponse;
 import com.school.attendance.teacher.dto.response.UpdateTeacherResponse;
 import com.school.attendance.teacher.model.Teacher;
 import com.school.attendance.user.UserRepository;
-import com.school.attendance.util.SecurityUtil;
+import com.school.attendance.utils.SecurityUtil;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

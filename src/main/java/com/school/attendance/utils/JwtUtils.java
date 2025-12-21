@@ -1,4 +1,4 @@
-package com.school.attendance.util;
+package com.school.attendance.utils;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
