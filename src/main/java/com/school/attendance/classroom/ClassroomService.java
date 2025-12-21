@@ -1,10 +1,13 @@
 package com.school.attendance.classroom;
 
 import com.school.attendance.classroom.dto.request.AddClassroomRequest;
+import com.school.attendance.classroom.dto.request.UpdateClassroomRequest;
 import com.school.attendance.classroom.dto.response.AddClassroomResponse;
 import com.school.attendance.classroom.dto.response.ListClassroomResponse;
+import com.school.attendance.classroom.dto.response.UpdateClassroomResponse;
 import com.school.attendance.classroom.model.Classroom;
 import com.school.attendance.config.AuthenticatedUser;
+import com.school.attendance.teacher.dto.response.UpdateTeacherResponse;
 import com.school.attendance.utils.BaseResponse;
 import com.school.attendance.utils.SecurityUtil;
 import org.springframework.stereotype.Service;
@@ -30,15 +33,15 @@ public class ClassroomService {
             return new BaseResponse<>("error", "invalid user access", null);
         }
 
-        if (request.getName() == null || request.getName().isBlank()){
+        if (request.getName() == null || request.getName().isBlank()) {
             return new BaseResponse<>("error", "Class name is required", null);
         }
 
-        if (classroomRepository.existByName(request.getName())){
+        if (classroomRepository.existByName(request.getName())) {
             return new BaseResponse<>("error", "Class name has be used", null);
         }
 
-        if (request.getGradeLevel() == null){
+        if (request.getGradeLevel() == null) {
             return new BaseResponse<>("error", "Grade level is required", null);
         }
 
@@ -58,13 +61,13 @@ public class ClassroomService {
     }
 
 
-    public BaseResponse<ListClassroomResponse> listClassroom(){
+    public BaseResponse<ListClassroomResponse> listClassroom() {
         AuthenticatedUser authenticatedUser = SecurityUtil.getCurrentUser();
         if (authenticatedUser == null) {
             return new BaseResponse<>("error", "Invalid or expired token", null);
         }
 
-        if (!authenticatedUser.getRole().equalsIgnoreCase("ADMIN")){
+        if (!authenticatedUser.getRole().equalsIgnoreCase("ADMIN")) {
             return new BaseResponse<>("error", "Invalid user access", null);
         }
 
@@ -80,6 +83,44 @@ public class ClassroomService {
 
         return new BaseResponse<>("success", "Classrooms fetched successfully", listClassroomResponse);
 
+    }
+
+    public BaseResponse<UpdateClassroomResponse> updateTeacher(UpdateClassroomRequest request, Integer id) {
+        AuthenticatedUser authenticatedUser = SecurityUtil.getCurrentUser();
+        if (authenticatedUser == null) {
+            return new BaseResponse<>("error", "Invalid or expired token", null);
+        }
+
+        if (!authenticatedUser.getRole().equalsIgnoreCase("ADMIN")) {
+            return new BaseResponse<>("error", "Invalid user access", null);
+        }
+
+        if (request.getName() == null){
+            return new BaseResponse<>("error", "Class name is required", null);
+        }
+
+        if (request.getGradeLevel() == null){
+            return new BaseResponse<>("error", "Grade level is required", null);
+        }
+
+        Classroom classroom = classroomRepository.findById(id);
+        if (classroom == null) {
+            return new BaseResponse<>("error", "classroom not found", null);
+        }
+
+
+        classroom.setId(authenticatedUser.getUserId());
+        classroom.setName(request.getName());
+        classroom.setGradeLevel(request.getGradeLevel());
+
+        classroomRepository.updateClassroom(classroom);
+
+        UpdateClassroomResponse updateClassroomResponse = new UpdateClassroomResponse();
+        updateClassroomResponse.setId(classroom.getId());
+        updateClassroomResponse.setName(classroom.getName());
+        updateClassroomResponse.setGradeLevel(classroom.getGradeLevel());
+
+        return new BaseResponse<>("success", "Classroom updated successfully", updateClassroomResponse);
     }
 
 }

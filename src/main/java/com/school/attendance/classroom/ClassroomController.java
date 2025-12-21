@@ -1,8 +1,10 @@
 package com.school.attendance.classroom;
 
 import com.school.attendance.classroom.dto.request.AddClassroomRequest;
+import com.school.attendance.classroom.dto.request.UpdateClassroomRequest;
 import com.school.attendance.classroom.dto.response.AddClassroomResponse;
 import com.school.attendance.classroom.dto.response.ListClassroomResponse;
+import com.school.attendance.classroom.dto.response.UpdateClassroomResponse;
 import com.school.attendance.utils.BaseResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,6 +29,13 @@ public class ClassroomController {
     @GetMapping()
     public ResponseEntity<BaseResponse<ListClassroomResponse>> listClassroom() {
         BaseResponse<ListClassroomResponse> response = classroomService.listClassroom();
+        return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<BaseResponse<UpdateClassroomResponse>> updateClassroom(@RequestBody UpdateClassroomRequest request,
+                                                                                 @PathVariable Integer id){
+        BaseResponse<UpdateClassroomResponse> response = classroomService.updateTeacher(request, id);
         return ResponseEntity.ok(response);
     }
 }
