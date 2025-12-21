@@ -2,11 +2,14 @@ package com.school.attendance.classroom;
 
 import com.school.attendance.classroom.dto.request.AddClassroomRequest;
 import com.school.attendance.classroom.dto.response.AddClassroomResponse;
+import com.school.attendance.classroom.dto.response.ListClassroomResponse;
 import com.school.attendance.classroom.model.Classroom;
 import com.school.attendance.config.AuthenticatedUser;
 import com.school.attendance.utils.BaseResponse;
 import com.school.attendance.utils.SecurityUtil;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class ClassroomService {
@@ -54,5 +57,29 @@ public class ClassroomService {
         return new BaseResponse<>("success", "Classroom created successfully", addClassroomResponse);
     }
 
+
+    public BaseResponse<ListClassroomResponse> listClassroom(){
+        AuthenticatedUser authenticatedUser = SecurityUtil.getCurrentUser();
+        if (authenticatedUser == null) {
+            return new BaseResponse<>("error", "Invalid or expired token", null);
+        }
+
+        if (!authenticatedUser.getRole().equalsIgnoreCase("ADMIN")){
+            return new BaseResponse<>("error", "Invalid user access", null);
+        }
+
+        List<Classroom> classroomList = classroomRepository.findAll();
+        ListClassroomResponse listClassroomResponse = new ListClassroomResponse();
+        for (Classroom classroom : classroomList) {
+            ListClassroomResponse.ListClassrooms listClassrooms = new ListClassroomResponse.ListClassrooms();
+            listClassrooms.setId(classroom.getId());
+            listClassrooms.setName(classroom.getName());
+            listClassrooms.setGradeLevel(classroom.getGradeLevel());
+            listClassroomResponse.getListClassrooms().add(listClassrooms);
+        }
+
+        return new BaseResponse<>("success", "Classrooms fetched successfully", listClassroomResponse);
+
+    }
 
 }

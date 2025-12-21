@@ -65,6 +65,32 @@ public class ClassroomRepository {
         return classrooms.getFirst();
     }
 
+    public List<Classroom> findAll(){
+        String sql = """
+                Select id, teacher_id, name, grade_level from classrooms
+                """;
+        return jdbcTemplate.query(sql, new ClassroomRowMapper());
+    }
+
+    public int updateClassroom(Classroom classroom){
+        String sql = """
+                Update classrooms set name=?, grade_level=? where id=?
+                """;
+        return jdbcTemplate.update(
+                sql,
+                classroom.getName(),
+                classroom.getGradeLevel(),
+                classroom.getId()
+        );
+    }
+
+    public int deleteClassroom(Integer id){
+        String sql = """
+                Delete from classrooms where id =?
+                """;
+        return jdbcTemplate.update(sql, id);
+    }
+
 
     static class ClassroomRowMapper implements RowMapper<Classroom> {
 
