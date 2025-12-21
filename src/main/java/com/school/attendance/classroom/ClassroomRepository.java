@@ -55,7 +55,7 @@ public class ClassroomRepository {
 
     public Classroom findById(Integer id) {
         String sql = """
-                Select teacher_id, name, grade_level  from classrooms where id =?
+                Select id, teacher_id, name, grade_level  from classrooms where id =?
                 """;
         List<Classroom> classrooms = jdbcTemplate.query(sql, new ClassroomRowMapper(), id);
         if (classrooms.isEmpty()) {
