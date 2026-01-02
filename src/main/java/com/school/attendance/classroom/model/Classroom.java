@@ -9,6 +9,7 @@ public class Classroom {
 
     private Integer id;
     private Integer teacherId;
-    private String name;
+    private String major;
     private Integer gradeLevel;
+    private String classNumber;
 }

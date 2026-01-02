@@ -26,15 +26,15 @@ public class ClassroomRepository {
 
     public int addClassroom(Classroom classroom) {
         String sql = """
-                INSERT INTO classrooms(id, teacher_id, name, grade_level) VALUES(?,?,?,?)
+                INSERT INTO classrooms( teacher_id, major, grade_level, class_number) VALUES(?,?,?,?)
                 """;
         KeyHolder keyHolder = new GeneratedKeyHolder();
         jdbcTemplate.update(con -> {
             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setInt(1, classroom.getId());
-            ps.setInt(2, classroom.getTeacherId());
-            ps.setString(3, classroom.getName());
-            ps.setInt(4, classroom.getGradeLevel());
+            ps.setInt(1, classroom.getTeacherId());
+            ps.setString(2, classroom.getMajor());
+            ps.setInt(3, classroom.getGradeLevel());
+            ps.setString(4, classroom.getClassNumber());
             return ps;
         }, keyHolder);
         Number key = keyHolder.getKey();
@@ -45,17 +45,17 @@ public class ClassroomRepository {
         return 0;
     }
 
-    public boolean existByName(String name) {
+    public boolean existByMajor(String major) {
         String sql = """
-                SELECT COUNT(*) FROM classrooms WHERE name = ?
+                SELECT COUNT(*) FROM classrooms WHERE major = ?
                 """;
-        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, name);
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, major);
         return count != null && count > 0;
     }
 
     public Classroom findById(Integer id) {
         String sql = """
-                Select id, teacher_id, name, grade_level  from classrooms where id =?
+                Select id, teacher_id, major, grade_level, class_number  from classrooms where id =?
                 """;
         List<Classroom> classrooms = jdbcTemplate.query(sql, new ClassroomRowMapper(), id);
         if (classrooms.isEmpty()) {
@@ -67,19 +67,20 @@ public class ClassroomRepository {
 
     public List<Classroom> findAll(){
         String sql = """
-                Select id, teacher_id, name, grade_level from classrooms
+                Select id, teacher_id, major, grade_level , class_number from classrooms
                 """;
         return jdbcTemplate.query(sql, new ClassroomRowMapper());
     }
 
     public int updateClassroom(Classroom classroom){
         String sql = """
-                Update classrooms set name=?, grade_level=? where id=?
+                Update classrooms set major=?, grade_level=?, class_number=? where id=?
                 """;
         return jdbcTemplate.update(
                 sql,
-                classroom.getName(),
+                classroom.getMajor(),
                 classroom.getGradeLevel(),
+                classroom.getClassNumber(),
                 classroom.getId()
         );
     }
@@ -107,8 +108,9 @@ public class ClassroomRepository {
             Classroom classroom = new Classroom();
             classroom.setId(rs.getInt("id"));
             classroom.setTeacherId(rs.getInt("teacher_id"));
-            classroom.setName(rs.getString("name"));
+            classroom.setMajor(rs.getString("major"));
             classroom.setGradeLevel(rs.getInt("grade_level"));
+            classroom.setClassNumber(rs.getString("class_number"));
             return classroom;
         }
     }

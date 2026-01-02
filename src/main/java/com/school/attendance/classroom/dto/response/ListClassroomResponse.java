@@ -17,7 +17,8 @@ public class ListClassroomResponse {
     @Setter
     public static class  ListClassrooms{
     private Integer id;
-    private String name;
+    private String major;
     private Integer gradeLevel;
+    private String classNumber;
     }
 }

@@ -8,7 +8,8 @@ import com.school.attendance.classroom.dto.response.ListClassroomResponse;
 import com.school.attendance.classroom.dto.response.UpdateClassroomResponse;
 import com.school.attendance.classroom.model.Classroom;
 import com.school.attendance.config.AuthenticatedUser;
-import com.school.attendance.teacher.dto.response.UpdateTeacherResponse;
+import com.school.attendance.teacher.TeacherRepository;
+import com.school.attendance.teacher.model.Teacher;
 import com.school.attendance.utils.BaseResponse;
 import com.school.attendance.utils.SecurityUtil;
 import org.springframework.stereotype.Service;
@@ -19,9 +20,12 @@ import java.util.List;
 public class ClassroomService {
 
     private final ClassroomRepository classroomRepository;
+    private final TeacherRepository teacherRepository;
+    
 
-    public ClassroomService(ClassroomRepository classroomRepository) {
+    public ClassroomService(ClassroomRepository classroomRepository, TeacherRepository teacherRepository) {
         this.classroomRepository = classroomRepository;
+        this.teacherRepository = teacherRepository;
     }
 
     public BaseResponse<AddClassroomResponse> addClassroom(AddClassroomRequest request) {
@@ -34,11 +38,11 @@ public class ClassroomService {
             return new BaseResponse<>("error", "invalid user access", null);
         }
 
-        if (request.getName() == null || request.getName().isBlank()) {
+        if (request.getMajor() == null || request.getMajor().isBlank()) {
             return new BaseResponse<>("error", "Class name is required", null);
         }
 
-        if (classroomRepository.existByName(request.getName())) {
+        if (classroomRepository.existByMajor(request.getMajor())) {
             return new BaseResponse<>("error", "Class name has be used", null);
         }
 
@@ -46,17 +50,27 @@ public class ClassroomService {
             return new BaseResponse<>("error", "Grade level is required", null);
         }
 
+        Teacher byId = teacherRepository.findById(request.getTeacherId());
+        if(byId == null){
+            return new BaseResponse<>("error", "Teacher ID not found", null);
+        }
+
+        if (request.getClassNumber() == null){
+            return new BaseResponse<>("error", "Class number is required", null);
+        }
+
         Classroom classroom = new Classroom();
-        classroom.setId(authenticatedUser.getUserId());
         classroom.setTeacherId(request.getTeacherId());
-        classroom.setName(request.getName());
+        classroom.setMajor(request.getMajor());
         classroom.setGradeLevel(request.getGradeLevel());
+        classroom.setClassNumber(request.getClassNumber());
         classroomRepository.addClassroom(classroom);
 
         AddClassroomResponse addClassroomResponse = new AddClassroomResponse();
         addClassroomResponse.setId(classroom.getId());
-        addClassroomResponse.setName(classroom.getName());
+        addClassroomResponse.setMajor(classroom.getMajor());
         addClassroomResponse.setGradeLevel(classroom.getGradeLevel());
+        addClassroomResponse.setClassNumber(classroom.getClassNumber());
 
         return new BaseResponse<>("success", "Classroom created successfully", addClassroomResponse);
     }
@@ -77,8 +91,9 @@ public class ClassroomService {
         for (Classroom classroom : classroomList) {
             ListClassroomResponse.ListClassrooms listClassrooms = new ListClassroomResponse.ListClassrooms();
             listClassrooms.setId(classroom.getId());
-            listClassrooms.setName(classroom.getName());
+            listClassrooms.setMajor(classroom.getMajor());
             listClassrooms.setGradeLevel(classroom.getGradeLevel());
+            listClassrooms.setClassNumber(classroom.getClassNumber());
             listClassroomResponse.getListClassrooms().add(listClassrooms);
         }
 
@@ -96,7 +111,7 @@ public class ClassroomService {
             return new BaseResponse<>("error", "Invalid user access", null);
         }
 
-        if (request.getName() == null){
+        if (request.getMajor() == null){
             return new BaseResponse<>("error", "Class name is required", null);
         }
 
@@ -109,17 +124,23 @@ public class ClassroomService {
             return new BaseResponse<>("error", "id not found", null);
         }
 
+        if (request.getClassNumber() == null){
+            return new BaseResponse<>("error", "Class number is required", null);
+        }
 
-        classroom.setId(authenticatedUser.getUserId());
-        classroom.setName(request.getName());
+
+        classroom.setId(id);
+        classroom.setMajor(request.getMajor());
         classroom.setGradeLevel(request.getGradeLevel());
+        classroom.setClassNumber(request.getClassNumber());
 
         classroomRepository.updateClassroom(classroom);
 
         UpdateClassroomResponse updateClassroomResponse = new UpdateClassroomResponse();
         updateClassroomResponse.setId(classroom.getId());
-        updateClassroomResponse.setName(classroom.getName());
+        updateClassroomResponse.setMajor(classroom.getMajor());
         updateClassroomResponse.setGradeLevel(classroom.getGradeLevel());
+        updateClassroomResponse.setClassNumber(classroom.getClassNumber());
 
         return new BaseResponse<>("success", "Classroom updated successfully", updateClassroomResponse);
     }

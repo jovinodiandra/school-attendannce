@@ -6,7 +6,8 @@ import lombok.Setter;
 @Getter@Setter
 public class UpdateClassroomRequest {
 
-    private String name;
+    private String major;
     private Integer gradeLevel;
+    private String classNumber;
 
 }

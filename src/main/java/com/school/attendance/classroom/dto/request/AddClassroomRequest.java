@@ -8,6 +8,7 @@ import lombok.Setter;
 public class AddClassroomRequest {
 
     private Integer teacherId;
-    private String name;
+    private String major;
     private Integer gradeLevel;
+    private String classNumber;
 }

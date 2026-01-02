@@ -8,6 +8,7 @@ import lombok.Setter;
 public class UpdateClassroomResponse {
 
     private Integer id;
-    private String name;
+    private String major;
     private Integer gradeLevel;
+    private String classNumber;
 }
